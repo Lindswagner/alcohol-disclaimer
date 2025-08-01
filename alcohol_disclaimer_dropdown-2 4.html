@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alcohol Disclaimer Dropdown</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f9fc;
+      color: #333;
+    }
+    header {
+      background: #6C47FF;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .legal {
+      border: 1px solid #e0e0e0;
+      padding: 16px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://images.ctfassets.net/cqg9t62zgqwz/4ZbHUzrY1nMMNaXY6RUU6r/bf6d5e99b5802147cd8933a3709ab7a7/fetch-logo.png" alt="Fetch Rewards Logo" style="height: 40px; float: right; margin-top: -10px;">
+    Alcohol Disclaimer Generator
+  </header>
+  <div class="container">
+
+  <div class="section">
+    <label for="parent">Select Parent Company:</label>
+    <select id="parent">
+      <option value="">-- Select --</option>
+      <option value="bacardi">Bacardi & Company Limited</option>
+      <option value="campari">Campari</option>
+      <option value="constellation">Constellation Brands</option>
+      <option value="delicato">Delicato Family Wines</option>
+      <option value="diageo">Diageo</option>
+      <option value="gallo">Gallo</option>
+      <option value="molsoncoors">Molson Coors</option>
+      <option value="pernodricard">Pernod Ricard (PRUSA)</option>
+      <option value="riboli">Riboli</option>
+      <option value="proximo">Proximo</option>
+      <option value="stemichelle">Ste Michelle Wine Estates</option>
+      <option value="suntory">Suntory</option>
+      <option value="heineken">The Heineken Company USA</option>
+      <option value="trinchero">Trinchero Family Estates</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <label for="subBrand">Select Sub-Brand:</label>
+    <select id="subBrand">
+      <option value="">-- Select --</option>
+    </select>
+  </div>
+
+  <div class="section">
+    <h3>Business Legal</h3>
+    <div id="businessLegal" class="legal"></div>
+  </div>
+
+  <div class="section">
+    <h3>Brand Legal</h3>
+    <div id="brandLegal" class="legal"></div>
+  </div>
+
+  <script>
+    const data = {
+      trinchero: {
+        businessLegal: `Must be 21 years of age or older to participate. Valid only to legal residents of AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, ME, MI, MS, MT, ND, NE, NH, NM, NV, NY, OH, OK, OR, PR, RI, SC, SD, TN, TX, UT, VA, VT, WI, WY.
+Wine purchase required. Offer not valid for principals, employees and immediate family members of retailers, wholesalers, alcohol beverage licensees and Sutter Home Winery, Inc., or persons under the legal drinking age. Program administered by Fetch Rewards, Inc. Sutter Home Winery, Inc. is not affiliated with Fetch. Void where prohibited or restricted by law. Valid in all military installations.`,
+        subBrands: {
+          sutterhome: `@ 2025 Sutter Home Winery, Inc., St. Helena, CA 94574`
+        }
+      },
+      heineken: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. Valid only to legal residents of CA, DC, FL, GA, MA, NY. Void where prohibited by law, and for employees of any of the following: Heineken USA, affiliated companies, state liquor commissions, and other alcoholic beverage related government agencies; alcoholic beverage licensees; any household member or immediate family of any employee of one of these entities. Not valid on purchases made at bars or restaurants. Program administered by Fetch Rewards, Inc. Heineken USA is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission.`,
+        subBrands: {
+          lagunitas: `© 2025 Lagunitas Brewing Company. 1280 N. McDowell Blvd., Petaluma, Calif., USofA, Earth, Sol. Milky Way, Local Group, Virgo Supercluster, Space.`
+        }
+      },
+      suntory: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. Void where prohibited by law. Not valid on purchases made at bars or restaurants.
+Program administered by Fetch. Suntory Global Spirits is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission. Employees and officers of Suntory Global Spirits, affiliated companies, licensed retailers, distributors and family members residing in the same household as any of the above are not eligible.`,
+        subBrands: {
+          lagunitas: `© 2025 Lagunitas Brewing Company. 1280 N. McDowell Blvd., Petaluma, Calif., USofA, Earth, Sol. Milky Way, Local Group, Virgo Supercluster, Space.`
+        }
+      },
+      stemichelle: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. Valid only to legal residents of AK, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, KS, KY, LA, MA, MD, MI, MN, MS, MT, ND, NE, NH, NM, NV, NY, OH, OK, OR, RI, SC, SD, TN, VA, VT, WA, WI, WV, WY. Void where prohibited by law, and for employees of any of the following: Chateau Ste. Michelle, affiliated companies, state liquor commissions, and other alcoholic beverage related government agencies; alcoholic beverage licensees; any household member or immediate family of any employee of one of these entities. Not valid on purchases made at bars or restaurants. Program administered by Fetch Rewards, Inc. Chateau Ste. Michelle is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission.`,
+        subBrands: {
+          sutterhome: `@ 2025 Sutter Home Winery, Inc., St. Helena, CA 94574`
+        }
+      },
+      proximo: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. VALID ONLY TO LEGAL RESIDENTS OF AK, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, RI, SC, SD, TN, VA, VT, WA, WI, WV, WY. Void where prohibited by law. Not valid on purchases made at bars or restaurants.
+Program administered by Fetch. Proximo is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission. Employees and officers of Proximo, affiliated companies, licensed retailers, distributors and family members residing in the same household as any of the above are not eligible.`,
+        subBrands: {
+          multibrand: `©2025 Proximo, Jersey City, NJ. Please enjoy responsibly.`
+        }
+      },
+      riboli: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. Valid only to legal residents of AK, AZ, CA, CO, CT, DE, DC, FL, GA, ID, IL, IA, KS, KY, LA, MD, MA, MI, MN, MS, MT, NE, NV, NH, NM, NY, ND, OH, OK, OR, PR, RI, SC, SD, TN, VT, VA, WA, WV, WI, WY. Void where prohibited by law, and for employees of any of the following: Riboli Family Wines, affiliated companies, state liquor commissions, and other alcoholic beverage related government agencies; alcoholic beverage licensees; any household member or immediate family of any employee of one of these entities. Not valid on purchases made at bars or restaurants. Program administered by Fetch Rewards, Inc. Riboli Family Wines is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission. 2025 Stella Rosa, Los Angeles, CA. All Rights Reserved.`,
+        subBrands: {
+          sanantonio: `2025 San Antonio Winery, Los Angeles, CA. All Rights Reserved.`,
+          stellarosa: `2025 Stella Rosa, Los Angeles, CA. All Rights Reserved.`
+        }
+      },
+      molsoncoors: {
+        businessLegal: `Alcohol purchase required. Must be 21+ to redeem. VALID ONLY IN AK, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, KS, MA, MD, ME, MS, MT, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, RI, SC, SD, TN, VA, VT, WA, WI or WY. Void where prohibited. Receipt must be submitted within 14 days of date on receipt. Fetch will award points to user based on valid receipts/proof of purchase showing alcohol purchase. Offer expires 04-20-2025 or while supplies last. Receipt must show purchase of any one (1) 6 pack +. Limit three (3) submission per user. Limit three (3) submission per receipt. Can be combined with other like offers.
+Void where prohibited by law. Valid receipt/proof of purchase must accompany offer submission. Tax remains the responsibility of the consumer. REDEMPTION OR HANDLING OF THIS OFFER NOT ACCORDING TO ITS TERMS CONSTITUTES FRAUD. Subject to Fetch Terms of Use. For rebate status/inquiries, email support@fetch.com. Employees and officers of Molson Coors Beverage Company, affiliated companies, licensed retailers, distributors and family members residing in the same household as any of the above are not eligible. Molson Coors Beverage Company reserves the right to require additional information/ identification prior to honoring this offer and to reject non-conforming requests without liability of any kind.
+CELEBRATE RESPONSIBLY®`,
+        subBrands: {
+          arnoldpalmerspiked: `©2025 HORNELL BREWING CO., MEMPHIS TN.
+*FLAVORED MALT BEVERAGE`,
+          barmen1873: `©2025 Coors Whiskey Company, Bardstown, KY.`,
+          bluemoon: `©2025 BLUE MOON BREWING COMPANY, GOLDEN, CO
+*ALE`,
+          bluemoonlightsky: `©2025 BLUE MOON BREWING COMPANY, GOLDEN, CO
+*ALE`,
+          coorsbanquet: `©2025 COORS BREWING CO., GOLDEN, CO
+*BEER`,
+          coorsedge: `©2025 COORS BREWING CO., GOLDEN, CO
+*CONTAINS LESS THAN 0.5% ALC/VOL
+*NON-ALCOHOLIC MALT BEVERAGE`,
+          coorslight: `©2025 COORS BREWING CO., GOLDEN, CO
+*BEER`,
+          coorspure: `©2025 COORS BREWING CO., GOLDEN, CO
+*BEER`,
+          fivetrail: `©2025 Coors Whiskey Company, Bardstown, KY.`,
+          hopvalley: `©2025 HOP VALLEY BREWING CO., EUGENE, OR
+*BEER`,
+          keystone: `©2025 COORS BREWING COMPANY, GOLDEN, CO
+*BEER`,
+          leinenkugels: `©2025 JACOB LEINENKUGEL BREWING CO., CHIPPEWA FALLS, WI
+*BEER`,
+          millerhighlife: `©2025 MILLER BREWING CO., MILWAUKEE, WI
+*BEER`,
+          millerlite: `©2025 MILLER BREWING CO., MILWAUKEE, WI
+*BEER`,
+          peroninastroazzuro: `©2025 IMPORTED BY BIRRA PERONI INTERNAZIONALE, WASHINGTON, DC
+*BEER`,
+          simplyspiked: `©2025 SIMPLY SPIKED CO., MILWAUKEE, WI
+Simply Orange Juice Company. “Simply Spiked” and “Simply Spiked Lemonade” are trademarks of Simply Orange Juice Company.
+*FLAVORED BEER`,
+          topochicohardseltzer: `©2025 TC HARD SELTZER COMPANY, MILWAUKEE, WI
+The Coca-Cola Company, “Topo Chico” is a trademark of The Coca-Cola Company
+*FLAVORED BEER`,
+          vizzy: `©2025 MOLSON COORS BEVERAGE CO., FORT WORTH, TX
+*FLAVORED BEER`,
+          happythursday: `©2025 MOLSON COORS BEVERAGE CO., FORT WORTH, TX
+*FLAVORED BEER`
+        }
+      },
+      gallo: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. VALID ONLY TO LEGAL RESIDENTS OF AK, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, KS, KY, LA, MA, MD, MI, MN, MS, MT, ND, NE, NH, NM, NV, NY, OH, OK, OR, RI, SC, SD, TN, VA, VT, WA, WI, WV, WY. Void where prohibited by law, and for employees of any of the following: E. & J. Gallo Winery, affiliated companies, state liquor commissions, and other alcoholic beverage related government agencies; alcoholic beverage licensees; any household member or immediate family of any employee of one of these entities. Not valid on purchases made at bars or restaurants. Program administered by Fetch Rewards, Inc. E. & J. Gallo Winery is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission.`,
+        subBrands: {
+          andre: `©2025 André Champagne Cellars, Modesto, CA. All rights reserved.`,
+          apothic: `©2025 Apothic Wines, Modesto, CA. All rights reserved.`,
+          arbormist: `©2025 Arbor Mist Winery, Canandaigua, NY. All rights reserved`,
+          barefoot: `©2025 Barefoot Cellars, Modesto, CA. All rights reserved.`,
+          bev: `©2025 BEV Wines, Modesto, California. All rights reserved.`,
+          blackbox: `©2025 Black Box Wines, Modesto, CA. All rights reserved.`,
+          closdubois: `©2025 Clos du Bois, Modesto, CA. All rights reserved.`,
+          darkhorse: `©2025 Dark Horse Wines, Modesto, CA. All rights reserved.`,
+          eccodoman: `©2025 Ecco Domani USA, Healdsburg, CA. All rights reserved.`,
+          franciscan: `California Table Wine, ©2025 Franciscan Estate, San Miguel, CA. All rights reserved.`,
+          gallofamily: `©2025 Gallo Family Vineyards, Modesto, CA. All rights reserved.`,
+          hahn: `Table Wine, ©2025 Hahn Estate, San Miguel, Modesto, Healdsburg, California. All rights reserved.`,
+          lamarca: `Italian Sparkling Wine, ©2025 La Marca USA, Healdsburg, CA. All rights reserved.`,
+          libertycreek: `©2025 Liberty Creek Vineyards, Modesto, CA. All Rights Reserved.`,
+          lolli: `©2025 Lolli Sweet Drinks, Modesto, CA. All rights reserved.`,
+          manischewitz: `©2025 Manischewitz Wine Company, Canandaigua, NY. All rights reserved.`,
+          markwest: `© 2025 Mark West Wine Company, Modesto, CA. All Rights Reserved.`,
+          multibrand: `©2025 Ernest & Julio Gallo Winery, Modesto, CA. All rights reserved.`,
+          nobilo: `©2025 Nobilo Wines, Healdsburg, CA. All rights reserved.`,
+          portfolio: `©2025 GALLO, Modesto, CA. All rights reserved.`,
+          smithhook: `California Table Wine, © 2025 Smith & Hook Winery, Soledad, CA. All Rights Reserved.`,
+          starborough: `© 2025 New Zealand Table Wine, Starborough Wine Company USA, Healdsburg, CA. All rights reserved.`,
+          taylorportny: `New York Dessert Wine, ©2025 The Taylor Wine Company, Canandaigua, N.Y. All rights reserved.`,
+          vendange: `©2025 Vendange Wine Cellars, Lathrop and Lodi and Modesto, CA. All rights reserved`,
+          viarae: `© 2025 Italian Sparkling Wine, © Viarae, Healdsburg, CA. All rights reserved.`,
+          whitehaven: `New Zealand Table Wine, ©2025 Whitehaven Wine Company USA, Healdsburg, CA. All rights reserved.`,
+          williamhill: `California Table Wine, ©2025 William Hill Estate, Napa, CA. All Rights Reserved`
+        }
+      },
+      diageo: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. VALID ONLY TO LEGAL RESIDENTS of AK, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, RI, SC, SD, TN, VA, VT, WA, WI, WV, WY. Void where prohibited by law. Not valid on purchases made at bars or restaurants. Program administered by Fetch Rewards, Inc. Diageo North America is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission. Employees and officers of Diageo North America, affiliated companies, licensed retailers, distributors and family members residing in the same household as any of the above are not eligible. Please Drink Responsibly.`,
+        subBrands: {
+          bulleit: `BULLEIT WHISKEY MANHATTAN COCKTAIL. 37.5% Alc/Vol. Bulleit Cocktail Co., Sainte Genevieve, MO.`,
+          captainmorgan: `DRINK RESPONSIBLY. CAPTAIN'S ORDERS!
+Captain Morgan Rum Co., New York, NY.`,
+          crownroyal: `Diageo, New York, NY.`,
+          donjulio: `DON JULIO Tequila. 40% Alc/Vol. © 2025 Imported by Diageo Americas, New York, NY.`,
+          guinness: `Imported by Diageo Beer Company USA., New York, NY.`,
+          loneriver: `Far West Spirits LLC, Houston, TX.`,
+          multibrand: `Diageo, New York, NY.`
+        }
+      },
+      delicato: {
+        businessLegal: `Alcohol purchase required. Valid only for legal residents of AK, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, KY, LA, MA, MD, MI, MS, MT, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, RI, SC, SD, TN, VA, VT, WA, WI, WV, WY and Federal Military bases of legal drinking age. Void where prohibited, taxed or restricted by law. Offer not valid for alcohol beverage suppliers, wholesalers, retailers and their employees. Limit number (4) rebate(s) per household. Items may be purchased on multiple receipts. Purchase must occur between 4/17/2025 and 6/17/2025. Not valid on purchases made at bars or restaurants. Program administered by Fetch Rewards, Inc. Bota Box is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission.`,
+        subBrands: {
+          botabox: `©2025 Bota Box Vineyards, Manteca, CA | Enjoy Responsibly | All Rights Reserved`
+        }
+      },
+      constellation: {
+        businessLegal: `Offer valid only for residents of AK, AZ, AR, CA, CO, CT, DE, FL, GA, ID, IL, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MT, NE, NV, NH, NJ, NM, NY, ND, OH, OK, OR, RI, SC, SD, TN, VT, VA, WA, WV, WI, & WY of legal drinking age. Receive a 1k points when you buy any ONE (1) Cook's California Champagne 750mL+. Maximum of three (3) coupons per individual, email address and receipt. Offer not to be combined with any other offer. Void where taxed or prohibited by law. You are responsible for sales tax. Offer not available to group or organizations, or to employees of Constellation Brands, its affiliated companies and agencies, licensed alcohol beverage supplier, wholesalers, and retailers, or member of their immediate families or households. Purchase must be made between 4/11/2025 and 6/16/2025. Please enjoy responsibly.`,
+        subBrands: {
+          svedka: `©2025 SVEDKA Vodka.`,
+          woodbridge: `©2025 Woodbridge, Acampo, CA`,
+          meiomi: `©2025 Meiomi Wines`,
+          cooks: `©2025 Cook's Cellars, Madera, CA`
+        }
+      },
+      campari: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. Valid only to legal residents of AK, AZ, CA, CO, DC, DE, FL, GA, ID, IA, IL, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NH, NM, NV, NY, OH, OK, RI, SC, SD, TN, VA, VT, WA, WI, WV, & WY. Void where prohibited by law, and for employees of any of the following: Campari America, affiliated companies, state liquor commissions, and other alcoholic beverage related government agencies; alcoholic beverage licensees; any household member or immediate family of any employee of one of these entities. Not valid on purchases made at bars or restaurants. Program administered by Fetch Rewards; Inc. Campari America is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission.`,
+        subBrands: {
+          grandmarnier: `Grand Marnier® Liqueur. 40% alc./vol. (80 Proof). ©2025 Campari America, New York, NY. Drink with style. Drink responsibly.`,
+          miraval: `Miraval® Rose Wine. Product of France. ©2025 Campari America, New York, NY. Please enjoy responsibly.`,
+          multibrand: `©2025 Campari America, New York, NY. Drink with style. Drink responsibly.`
+        }
+      },
+      bacardi: {
+        businessLegal: `Alcohol purchase required. Must be 21 years of age or older to participate. VALID ONLY TO LEGAL RESIDENTS OF AK, AZ, CA, CO, CT, DE, DC, FL, GA, ID, IL, IA, KS, KY, LA, ME, MD, MA, MI, MN, MS, MO, MT, NE, NV, NH, NJ, NM, NY, NC, ND, OH, OK, OR, RI, SC, SD, TN, VT, VA, WA, WV, WI, WY. Void where prohibited by law. Not valid on purchases made at bars or restaurants. Program administered by Fetch. Patrón is not affiliated with Fetch. Valid receipt/proof of purchase must accompany offer submission. Employees and officers of Bacardi, affiliated companies, licensed retailers, distributors and family members residing in the same household as any of the above are not eligible.`,
+        subBrands: {
+          bacardi: `LIVE PASSIONATELY. DRINK RESPONSIBLY.
+©2025. BACARDÍ, ITS TRADE DRESSES, THE BAT DEVICE, AND DO WHAT MOVES YOU ARE TRADEMARKS OF BACARDI & COMPANY LIMITED. BACARDI U.S.A., INC., CORAL GABLES, FL. RUM – 5.9% ALC. BY VOL.`,
+          patron: `THE PERFECT WAY TO ENJOY PATRÓN IS RESPONSIBLY.
+©2025 PATRÓN, ITS TRADE DRESS AND THE BEE LOGO ARE TRADEMARKS. HANDCRAFTED IN MEXICO. IMPORTED BY THE PATRÓN SPIRITS COMPANY, CORAL GABLES, FL USA. TEQUILA – 40% ALC. BY VOL.`,
+          cazadores: `DRINK RESPONSIBLY. LOS CAZADORES® TOMAN CON RESPONSABILIDAD.
+©2025. CAZADORES®, ITS TRADE DRESS AND THE DEER LOGO ARE TRADEMARKS. IMPORTED BY TEQUILA CAZADORES® U.S.A., SEAL BEACH, CA. TEQUILAS EACH – 40% ALC. BY VOL.`,
+          greygoose: `©2025. GREY GOOSE, GREY GOOSE ESSENCES, THEIR TRADE DRESSES, AND THE GEESE DEVICE ARE TRADEMARKS. IMPORTED BY GREY GOOSE IMPORTING COMPANY, CORAL GABLES, FL. VODKA AND FLAVORED VODKAS`,
+          multibrand: `DRINK RESPONSIBLY.
+©2025. IMPORTED BY BACARDI U.S.A., INC., CORAL GABLES, FL.`
+        }
+      }
+    };
+
+    function populateSubBrands() {
+      const parent = document.getElementById('parent').value;
+      const subBrand = document.getElementById('subBrand');
+      const businessLegal = document.getElementById('businessLegal');
+      const brandLegal = document.getElementById('brandLegal');
+
+      subBrand.innerHTML = '<option value="">-- Select --</option>';
+      businessLegal.textContent = '';
+      brandLegal.textContent = '';
+
+      if (parent && data[parent]) {
+        const brands = data[parent].subBrands || {};
+        Object.keys(brands).forEach(key => {
+          const option = document.createElement('option');
+          option.value = key;
+          option.textContent = key
+            .replace(/([A-Z])/g, ' $1')
+            .replace(/^./, str => str.toUpperCase());
+          subBrand.appendChild(option);
+        });
+        businessLegal.textContent = data[parent].businessLegal;
+      }
+    }
+
+    function showLegal() {
+      const parent = document.getElementById('parent').value;
+      const subBrand = document.getElementById('subBrand').value;
+      const brandLegal = document.getElementById('brandLegal');
+      brandLegal.textContent = data[parent]?.subBrands?.[subBrand] || '';
+    }
+
+    document.getElementById('parent').addEventListener('change', populateSubBrands);
+    document.getElementById('subBrand').addEventListener('change', showLegal);
+  </script>
+  </div>
+</body>
+</html>
